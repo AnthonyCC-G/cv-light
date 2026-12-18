@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anthony – Stage développeur d'applications</title>
+  <meta name="description" content="Étudiant développeur d'applications, je cherche un stage de 2 mois, à distance et sans coût pour vous, pour créer votre outil sur mesure (devis, rendez-vous, commandes).">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="scene">
+
+    <!-- Titre de la page, au-dessus du téléphone et de l'ordinateur (version ordinateur) -->
+    <h1 class="titre-page">Un stage de <strong>2 mois</strong> pour construire votre outil sur mesure</h1>
+
+    <!-- Petit en-tête, visible uniquement sur petit écran -->
+    <header class="entete-mobile">
+      <p class="entete-salut">Bonjour, moi c'est <strong>Anthony</strong>, et je suis à la recherche d'un stage de 2 mois.</p>
+      <p>Touchez une carte pour en savoir plus.</p>
+    </header>
+
+    <!-- id="menu" : cible du lien « Revenir au menu » (version mobile) -->
+    <section class="telephone" id="menu" aria-label="Menu en forme de téléphone">
+      <div class="ecran">
+        <div class="encoche" aria-hidden="true"></div>
+
+        <!-- Barre d'état : heure réelle à gauche, réseau, wifi et batterie à droite -->
+        <div class="barre-etat" aria-hidden="true">
+          <span id="heure" class="heure">--:--</span>
+          <span class="indicateurs">
+            <svg class="reseau" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.500" width="3" height="9.500" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+            <svg class="wifi" viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5.500 12.500a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.500" r="1" class="point"/></svg>
+            <span class="batterie"><span class="niveau"></span></span>
+          </span>
+        </div>
+
+        <div class="pages" id="pages">
+          <div class="piste" id="piste">
+        <ul class="applis">
+          <!-- 8 applis. « Idées » regroupe les exemples (Devis, Compta, Rendez-vous, Clients) dans des onglets -->
+          <li>
+            <button class="appli" type="button" data-appli="parcours">
+              <span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+              <span class="nom">Parcours</span>
+            </button>
+          </li>
+          <li>
+            <button class="appli" type="button" data-appli="stage">
+              <span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+              <span class="nom">Stage</span>
+            </button>
+          </li>
+          <li>
+            <button class="appli" type="button" data-appli="projets">
+              <span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.500v5l4.500-2.500z"/></svg></span>
+              <span class="nom">Projets</span>
+            </button>
+          </li>
+          <li>
+            <button class="appli" type="button" data-appli="votre-appli">
+              <span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><path d="M16.500 13v7M13 16.500h7"/></svg></span>
+              <span class="nom">Idées</span>
+            </button>
+          </li>
+          <li>
+            <button class="appli" type="button" data-appli="maps">
+              <span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></span>
+              <span class="nom">Maps</span>
+            </button>
+          </li>
+          <li>
+            <a class="appli" href="https://www.linkedin.com/in/anthonycatancavery" target="_blank" rel="noopener">
+              <span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 11v5M8 8v.01M12 16v-5M12 13a2.500 2.500 0 0 1 5 0v3"/></svg></span>
+              <span class="nom">LinkedIn</span>
+            </a>
+          </li>
+          <li>
+            <button class="appli" type="button" data-appli="spam">
+              <span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.500-3.500 8-8 9-4.500-1-8-4.500-8-9V6z"/><path d="M9 9l6 6M15 9l-6 6"/></svg></span>
+              <span class="nom">Stop Spam</span>
+            </button>
+          </li>
+          <li>
+            <button class="appli" type="button" data-appli="faq">
+              <span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.400-1 1-1 1.700"/><path d="M12 17v.01"/></svg></span>
+              <span class="nom">FAQ</span>
+            </button>
+          </li>
+        </ul>
+          </div>
+        </div>
+
+        <!-- Widget contact, toujours visible en bas de l'écran du téléphone -->
+        <div class="widget-contact" aria-label="Contact">
+          <button class="dock-appli" type="button" id="btn-messages" data-appli="messages" aria-label="Messages (1 nouveau message)" title="Messages">
+            <span class="icone icone-messages attire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.800 7L4 20.500l1.500-4.800A8 8 0 1 1 21 12z"/><path d="M8.500 11h7M8.500 14h4"/></svg><span class="pastille" id="pastille">1</span></span>
+          </button>
+          <a class="dock-appli" id="lien-tel" aria-label="Téléphone" title="Téléphone" href="#">
+            <span class="icone icone-telephone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>
+          </a>
+          <a class="dock-appli" aria-label="Mail" title="Mail" href="mailto:Anthonycandidature@protonmail.com">
+            <span class="icone icone-mail"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+          </a>
+        </div>
+        <!-- Notification d'arrivée : nouveau message -->
+        <button class="notif" id="notif" type="button" aria-label="Nouveau message d'Anthony, toucher pour lire">
+          <span class="notif-icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.800 7L4 20.500l1.500-4.800A8 8 0 1 1 21 12z"/></svg></span>
+          <span class="notif-texte">
+            <strong>Anthony</strong>
+            <span>Bonjour ! J'ai une proposition pour vous…</span>
+          </span>
+        </button>
+
+        <!-- Conversation (appli Messages) -->
+        <div class="conversation" id="conversation" hidden>
+          <div class="conv-entete">
+            <button class="conv-retour" id="conv-retour" type="button" aria-label="Retour à l'accueil">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+            </button>
+            <span class="conv-nom">Anthony</span>
+          </div>
+          <div class="fil" id="fil" aria-live="polite"></div>
+          <div class="choix" id="choix"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Ordinateur portable ouvert : bureau façon Windows (fond d'écran + barre des tâches)
+         avec une fenêtre de navigateur. Le contenu des applis s'affiche dans <div class="contenu"> ===== -->
+    <section class="portable" aria-label="Ordinateur portable : affiche le contenu de l'appli touchée">
+      <div class="portable-couvercle">
+        <div class="portable-ecran">
+
+          <div class="fenetre">
+            <!-- Barre d'onglets : un seul onglet décoratif, ou les 5 onglets cliquables de l'appli « Idées » -->
+            <div class="fenetre-onglets">
+              <span class="onglet" aria-hidden="true">
+                <svg class="favicon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+                <span class="onglet-titre" id="onglet-titre">CV</span>
+                <svg class="onglet-fermer" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>
+              </span>
+              <!-- Onglets de l'appli « Idées », ajoutés par le script -->
+              <span class="onglets-idees" id="onglets-idees" role="group" aria-label="Onglets du navigateur"></span>
+              <span class="onglet-plus" aria-hidden="true">+</span>
+              <span class="fenetre-boutons" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg>
+                <svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+              </span>
+            </div>
+            <div class="fenetre-outils" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+              <svg viewBox="0 0 24 24" class="grise"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.500-5.800M20 4v5h-5"/></svg>
+              <span class="adresse">
+                <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                <span id="adresse-texte">votre-application.fr/cv</span>
+              </span>
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+            </div>
+            <div class="contenu" aria-live="polite">
+              <h2 id="titre-contenu" class="titre-app"></h2>
+              <div id="corps-contenu"></div>
+            </div>
+            <!-- Lien visible uniquement sur petit écran -->
+            <a class="retour-menu" href="#menu">↑ Revenir au menu</a>
+          </div>
+
+          <div class="barre-taches" aria-hidden="true">
+            <span class="tb-gauche"></span>
+            <span class="tb-centre">
+              <svg class="tb-demarrer" viewBox="0 0 24 24"><rect x="3" y="3" width="8.500" height="8.500" rx="1"/><rect x="12.500" y="3" width="8.500" height="8.500" rx="1"/><rect x="3" y="12.500" width="8.500" height="8.500" rx="1"/><rect x="12.500" y="12.500" width="8.500" height="8.500" rx="1"/></svg>
+              <span class="tb-recherche"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.500-4.500"/></svg>Rechercher</span>
+              <span class="tb-icone tb-dossier"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+              <span class="tb-icone tb-navigateur actif"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+              <span class="tb-icone tb-mail"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+            </span>
+            <span class="tb-droite">
+              <svg viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5.500 12.500a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.500" r="1" class="point"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.500 9a4 4 0 0 1 0 6"/></svg>
+              <span class="tb-horloge"><span id="heure-pc">--:--</span><span id="date-pc">--/--/----</span></span>
+            </span>
+          </div>
+
+        </div>
+      </div>
+      <div class="portable-base" aria-hidden="true"></div>
+    </section>
+
+    <footer class="pied-page">
+      <span>© 2026 Anthony Catan-Cavery</span>
+      <span aria-hidden="true">·</span>
+      <a href="mentions-legales.html">Mentions légales</a>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

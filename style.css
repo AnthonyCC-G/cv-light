@@ -1,0 +1,2152 @@
+:root {
+  --fond: #ffffff;
+  --texte: #1f2933;
+  --accent: #2b6cb0;
+  --accent-texte: #ffffff;
+  --bordure: #d5dce6;
+  --ecran: #f1f4f8;
+  --coque: #1f2933;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: system-ui, sans-serif;
+  background: var(--fond);
+  color: var(--texte);
+}
+
+/* Écran séparé en deux (version ordinateur) */
+.scene {
+  min-height: 100vh;
+  display: grid;
+  /* 1/3 de l'écran pour le téléphone, 2/3 pour le portable */
+  grid-template-columns: 1fr 2fr;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 2rem;
+}
+
+/* Téléphone */
+.telephone {
+  justify-self: center;
+  width: 350px;
+  height: 710px;
+  padding: 12px;
+  background: var(--coque);
+  border-radius: 44px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.ecran {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 3rem 1.2rem 1.2rem;
+  background: var(--ecran);
+  border-radius: 34px;
+  overflow: hidden;
+}
+
+.encoche {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 90px;
+  height: 22px;
+  transform: translateX(-50%);
+  background: var(--coque);
+  border-radius: 12px;
+}
+
+/* Applis */
+.applis {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.4rem 1rem;
+  padding-top: 1rem;
+}
+
+.appli {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--texte);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.icone {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  border-radius: 16px;
+  transition: transform 0.15s;
+}
+
+.appli:hover .icone,
+.appli.active .icone {
+  transform: scale(1.08);
+}
+
+.appli.active .nom {
+  font-weight: 700;
+}
+
+.appli:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icone svg {
+  width: 30px;
+  height: 30px;
+  color: var(--accent-texte);
+}
+
+/* Dock du téléphone : icônes Messages, Téléphone et Mail, toujours visibles */
+.widget-contact {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-evenly;
+  padding: 0.8rem;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid var(--bordure);
+  border-radius: 24px;
+}
+
+.dock-appli {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--texte);
+  text-decoration: none;
+}
+
+.dock-appli:hover .icone {
+  transform: scale(1.08);
+}
+
+.dock-appli:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+.icone-telephone {
+  background: #34a853;
+}
+
+.icone-messages {
+  background: var(--accent);
+}
+
+.icone-mail {
+  background: #d9534f;
+}
+
+/* ===== Page affichée dans la fenêtre du navigateur (voir « Ordinateur portable » plus bas) ===== */
+.contenu {
+  flex: 1;
+  min-height: 0;
+  padding: 2rem 2.4rem;
+  overflow-y: auto;
+  background: var(--fond);
+}
+
+/* Titre de l'appli ouverte : un <h2>, mais avec l'aspect d'un grand titre (et sans le style des sous-titres) */
+.contenu .titre-app {
+  margin-top: 0;
+  font-size: 1.8rem;
+  color: var(--texte);
+}
+
+.bouton-lien {
+  display: inline-block;
+  margin-top: 1.2rem;
+  padding: 0.7rem 1.4rem;
+  font-weight: 600;
+  color: var(--accent-texte);
+  background: var(--accent);
+  border-radius: 10px;
+  text-decoration: none;
+}
+
+.bouton-lien:hover {
+  filter: brightness(1.1);
+}
+
+/* Barre d'état du téléphone */
+.barre-etat {
+  position: absolute;
+  top: 10px;
+  left: 26px;
+  right: 26px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--texte);
+}
+
+.indicateurs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.reseau {
+  width: 16px;
+  height: 11px;
+  fill: currentColor;
+  stroke: none;
+}
+
+.wifi {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2.200;
+}
+
+.wifi .point {
+  fill: currentColor;
+  stroke: none;
+}
+
+.batterie {
+  position: relative;
+  width: 24px;
+  height: 12px;
+  padding: 1.500px;
+  border: 1.500px solid currentColor;
+  border-radius: 4px;
+}
+
+.batterie::after {
+  content: "";
+  position: absolute;
+  right: -4px;
+  top: 3px;
+  width: 2px;
+  height: 4px;
+  background: currentColor;
+  border-radius: 0 1px 1px 0;
+}
+
+.niveau {
+  display: block;
+  width: 85%;
+  height: 100%;
+  background: #34a853;
+  border-radius: 2px;
+}
+
+/* Dock : le bouton Messages est un <button> */
+button.dock-appli {
+  font: inherit;
+  font-size: 0.8rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* Icône Messages : pastille de notification + secousse pour donner envie de cliquer */
+.icone {
+  position: relative;
+}
+
+.pastille {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  padding: 0 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff;
+  background: #e53935;
+  border: 2px solid var(--ecran);
+  border-radius: 11px;
+}
+
+.pastille.lu {
+  display: none;
+}
+
+.icone.attire {
+  animation: secouer 3s ease-in-out infinite;
+  transform-origin: 50% 70%;
+}
+
+@keyframes secouer {
+  0%, 40%, 100% { transform: rotate(0) scale(1); }
+  5%  { transform: rotate(-14deg) scale(1.1); }
+  10% { transform: rotate(14deg) scale(1.1); }
+  15% { transform: rotate(-12deg) scale(1.1); }
+  20% { transform: rotate(12deg) scale(1.1); }
+  25% { transform: rotate(-7deg) scale(1.05); }
+  30% { transform: rotate(7deg) scale(1.05); }
+  35% { transform: rotate(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icone.attire {
+    animation: none;
+  }
+}
+
+/* Barre d'état et cran au-dessus des panneaux */
+.encoche, .barre-etat { z-index: 6; }
+
+/* Notification d'arrivée */
+.notif {
+  position: absolute;
+  top: 40px;
+  left: 12px;
+  right: 12px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.7rem 0.8rem;
+  font: inherit;
+  text-align: left;
+  color: var(--texte);
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--bordure);
+  border-radius: 18px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+  transform: translateY(-140%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.notif.visible {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.notif-icone {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  border-radius: 10px;
+}
+
+.notif-icone svg {
+  width: 20px;
+  height: 20px;
+  color: var(--accent-texte);
+}
+
+.notif-texte {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+
+.notif-texte strong {
+  font-size: 0.85rem;
+}
+
+/* Conversation */
+.conversation {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  padding-top: 2.8rem;
+  background: var(--ecran);
+}
+
+.conversation[hidden] {
+  display: none;
+}
+
+.conv-entete {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 0.8rem;
+  border-bottom: 1px solid var(--bordure);
+  font-weight: 700;
+}
+
+.conv-retour {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: var(--accent);
+  background: none;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.conv-retour svg {
+  width: 22px;
+  height: 22px;
+}
+
+.fil {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem 0.9rem;
+  overflow-y: auto;
+}
+
+.bulle {
+  max-width: 85%;
+  padding: 0.6rem 0.85rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  border-radius: 18px;
+  animation: apparition 0.25s ease;
+}
+
+.bulle.anthony {
+  align-self: flex-start;
+  background: #fff;
+  border: 1px solid var(--bordure);
+  border-bottom-left-radius: 6px;
+}
+
+.bulle.visiteur {
+  align-self: flex-end;
+  color: var(--accent-texte);
+  background: var(--accent);
+  border-bottom-right-radius: 6px;
+}
+
+.bulle.ecrit {
+  display: flex;
+  gap: 4px;
+  padding: 0.8rem 0.9rem;
+}
+
+.bulle.ecrit span {
+  width: 7px;
+  height: 7px;
+  background: #9aa5b1;
+  border-radius: 50%;
+  animation: point 1s infinite ease-in-out;
+}
+
+.bulle.ecrit span:nth-child(2) { animation-delay: 0.15s; }
+.bulle.ecrit span:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes point {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+
+@keyframes apparition {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.choix {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.6rem 0.9rem 1rem;
+  border-top: 1px solid var(--bordure);
+}
+
+.choix:empty {
+  display: none;
+}
+
+.choix button {
+  padding: 0.55rem 0.8rem;
+  font: inherit;
+  font-size: 0.85rem;
+  text-align: left;
+  color: var(--accent);
+  background: #fff;
+  border: 1.500px solid var(--accent);
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.choix button:hover {
+  background: var(--accent);
+  color: var(--accent-texte);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notif { transition: none; }
+  .bulle, .bulle.ecrit span { animation: none; }
+}
+
+/* Fin de la conversation : le chevron invite doucement à revenir à l'accueil */
+.conv-retour.fini {
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(43, 108, 176, 0.45); }
+  50% { box-shadow: 0 0 0 8px rgba(43, 108, 176, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .conv-retour.fini { animation: none; background: rgba(43, 108, 176, 0.15); }
+}
+
+/* Liste des applis sur l'écran du téléphone */
+.pages {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.piste {
+  display: flex;
+  height: 100%;
+}
+
+.piste .applis {
+  flex: 0 0 100%;
+  align-content: start;
+}
+
+/* Texte du bloc de droite */
+.contenu p {
+  margin-top: 1rem;
+  max-width: 60ch;
+  line-height: 1.6;
+}
+
+.contenu .mention {
+  font-size: 0.9rem;
+  font-style: italic;
+  opacity: 0.75;
+}
+
+.contenu .avertissement {
+  padding-left: 1rem;
+  border-left: 4px solid var(--accent);
+}
+
+.contenu .avertissement strong {
+  font-weight: 800;
+}
+
+.contenu h2 {
+  margin-top: 1.8rem;
+  font-size: 1.1rem;
+  color: var(--accent);
+}
+
+.contenu ul {
+  margin-top: 0.6rem;
+  padding-left: 1.2rem;
+  max-width: 60ch;
+  line-height: 1.6;
+}
+
+.contenu li + li {
+  margin-top: 0.4rem;
+}
+
+/* Carte simplifiée (Maps) */
+.carte-bloc {
+  margin-top: 1.2rem;
+  max-width: 620px;
+}
+
+.carte {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.contenu .compteur {
+  margin-top: 1.5rem;
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.contenu .compteur + p {
+  margin-top: 0.3rem;
+  font-weight: 600;
+}
+
+.contenu .accroche {
+  margin-top: 1.5rem;
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.contenu .accroche strong {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.bouton-lien.secondaire {
+  color: var(--accent);
+  background: transparent;
+  border: 2px solid var(--accent);
+}
+
+/* ===== Ordinateur portable ouvert (colonne de droite) ===== */
+.portable {
+  justify-self: center;
+  width: 100%;
+  max-width: 1280px;
+}
+
+/* Couvercle : bord noir autour de l'écran, comme la coque du téléphone */
+.portable-couvercle {
+  position: relative;
+  padding: 24px 18px 18px;
+  background: var(--coque);
+  border-radius: 22px 22px 0 0;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* Petite caméra en haut du couvercle */
+.portable-couvercle::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  transform: translateX(-50%);
+  background: #4a5568;
+  border-radius: 50%;
+}
+
+/* Base du portable, un peu plus large que l'écran, avec son encoche centrale */
+.portable-base {
+  position: relative;
+  height: 16px;
+  margin: 0 -2%; /* Dépasse un peu de l'écran, sans toucher le bord de la page */
+  background: linear-gradient(#e3e8ef, #b9c2cf);
+  border-radius: 0 0 18px 18px;
+  box-shadow: 0 16px 28px rgba(0, 0, 0, 0.18);
+}
+
+.portable-base::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 120px;
+  height: 6px;
+  transform: translateX(-50%);
+  background: #9aa5b1;
+  border-radius: 0 0 10px 10px;
+}
+
+/* Écran : le « bureau » avec son fond d'écran */
+.portable-ecran {
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 25% 80%, rgba(140, 195, 245, 0.85), transparent 55%),
+    radial-gradient(ellipse at 80% 20%, rgba(29, 79, 145, 0.9), transparent 60%),
+    linear-gradient(135deg, #0b2a5b, #2b6cb0 60%, #8cc3f5);
+  border-radius: 6px;
+}
+
+/* Fenêtre de navigateur */
+.fenetre {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  margin: 14px 14px 0;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 10px 10px 0 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.fenetre svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+.fenetre-onglets {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.4rem;
+  padding: 8px 0 0 10px;
+  background: #d5dde8;
+  color: #3b4654;
+}
+
+.onglet {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 210px;
+  padding: 0.45rem 0.7rem;
+  font-size: 0.8rem;
+  background: #f6f8fb;
+  border-radius: 10px 10px 0 0;
+}
+
+.onglet .favicon {
+  color: var(--accent);
+}
+
+.onglet-titre {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Sélecteur plus précis que « .fenetre svg » (icônes de 18 px), pour passer devant */
+.fenetre .onglet-fermer {
+  width: 14px;
+  height: 14px;
+}
+
+.onglet-plus {
+  align-self: center;
+  padding: 0 0.5rem;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.fenetre-boutons {
+  display: flex;
+  align-self: stretch;
+  margin-left: auto;
+}
+
+.fenetre-boutons svg {
+  width: 46px;
+  height: 100%;
+  padding: 9px 14px;
+}
+
+.fenetre-outils {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.5rem 0.9rem;
+  background: #f6f8fb;
+  border-bottom: 1px solid var(--bordure);
+  color: #3b4654;
+}
+
+.fenetre-outils .grise {
+  opacity: 0.35;
+}
+
+.adresse {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.9rem;
+  font-size: 0.85rem;
+  background: #e8edf4;
+  border-radius: 999px;
+}
+
+.adresse svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Barre des tâches façon Windows */
+.barre-taches {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 46px;
+  padding: 0 14px;
+  background: rgba(243, 246, 250, 0.92);
+  border-top: 1px solid rgba(255, 255, 255, 0.6);
+  color: #1f2933;
+}
+
+.barre-taches svg {
+  width: 20px;
+  height: 20px;
+}
+
+.tb-gauche,
+.tb-droite {
+  flex: 1;
+}
+
+.tb-centre {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* Sélecteur plus précis que « .barre-taches svg », pour passer devant */
+.barre-taches .tb-demarrer {
+  width: 24px;
+  height: 24px;
+  fill: var(--accent);
+  stroke: none;
+}
+
+.tb-recherche {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 170px;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.8rem;
+  color: #52606d;
+  background: #fff;
+  border: 1px solid var(--bordure);
+  border-radius: 999px;
+}
+
+.tb-recherche svg {
+  width: 15px;
+  height: 15px;
+}
+
+.tb-icone {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+}
+
+.tb-icone.actif {
+  background: rgba(43, 108, 176, 0.14);
+}
+
+.tb-icone.actif::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  width: 14px;
+  height: 3px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+.tb-dossier { color: #d69e2e; }
+.tb-navigateur { color: var(--accent); }
+.tb-mail { color: #d9534f; }
+
+.tb-droite {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.9rem;
+}
+
+.tb-droite .point {
+  fill: currentColor;
+  stroke: none;
+}
+
+.tb-horloge {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 0.72rem;
+  line-height: 1.25;
+}
+
+/* ===== Version petit écran (une seule colonne) =====
+   Sous 1000 px de large : plus de téléphone ni de portable dessinés.
+   Le menu devient une grille de cartes, le contenu s'affiche dessous, le dock reste fixé en bas. */
+
+/* Éléments réservés au mobile : cachés sur ordinateur */
+.entete-mobile,
+.retour-menu {
+  display: none;
+}
+
+@media (max-width: 1000px) {
+  .scene {
+    grid-template-columns: 1fr;
+    align-items: start;
+    min-height: auto;
+    max-width: 640px;
+    margin: 0 auto;
+    gap: 1.2rem;
+    padding: 1.2rem 1rem 7.5rem;
+  }
+
+  .entete-mobile {
+    display: block;
+    line-height: 1.5;
+  }
+
+  .entete-salut {
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .entete-salut strong {
+    font-weight: 800;
+  }
+
+  /* Le téléphone n'est plus dessiné : on garde seulement son menu */
+  .telephone {
+    width: auto;
+    height: auto;
+    padding: 0;
+    background: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .ecran {
+    display: block;
+    height: auto;
+    padding: 0;
+    overflow: visible;
+    background: none;
+    border-radius: 0;
+  }
+
+  .encoche,
+  .barre-etat {
+    display: none;
+  }
+
+  .pages {
+    overflow: visible;
+  }
+
+  /* Les 8 applis forment une grille de 3 colonnes */
+  .piste {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.7rem;
+    height: auto;
+  }
+
+  .applis {
+    display: contents;
+  }
+
+  /* Chaque appli devient une grosse carte facile à toucher */
+  .appli {
+    padding: 0.9rem 0.3rem 0.7rem;
+    background: #fff;
+    border: 1.5px solid var(--bordure);
+    border-radius: 16px;
+  }
+
+  .appli.active {
+    border-color: var(--accent);
+    background: #eef4fb;
+  }
+
+  .appli .icone {
+    width: 52px;
+    height: 52px;
+  }
+
+  .appli .icone svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  /* Dock Messages / Téléphone / Mail : barre fixée en bas de l'écran */
+  .widget-contact {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 4;
+    margin: 0;
+    padding: 0.6rem 0.8rem calc(0.6rem + env(safe-area-inset-bottom));
+    background: rgba(255, 255, 255, 0.96);
+    border-width: 1px 0 0;
+    border-radius: 20px 20px 0 0;
+  }
+
+  .widget-contact .icone {
+    width: 52px;
+    height: 52px;
+  }
+
+  /* Conversation et notification : plein écran / en haut de l'écran */
+  .conversation {
+    position: fixed;
+    z-index: 10;
+    height: 100dvh;
+    padding-top: 0.5rem;
+  }
+
+  .notif {
+    position: fixed;
+    top: 10px;
+    z-index: 11;
+  }
+
+  /* Le « portable » devient une simple page sous le menu */
+  .portable {
+    max-width: none;
+  }
+
+  .portable-couvercle {
+    padding: 0;
+    background: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .portable-couvercle::before,
+  .portable-base,
+  .fenetre-onglets,
+  .fenetre-outils,
+  .barre-taches {
+    display: none;
+  }
+
+  .portable-ecran {
+    display: block;
+    aspect-ratio: auto;
+    overflow: visible;
+    background: none;
+    border-radius: 0;
+  }
+
+  .fenetre {
+    display: block;
+    margin: 0;
+    overflow: visible;
+    border: 1.5px solid var(--bordure);
+    border-radius: 18px;
+    box-shadow: none;
+    scroll-margin-top: 1rem;
+  }
+
+  .contenu {
+    padding: 1.3rem 1.2rem;
+    overflow: visible;
+    border-radius: 18px;
+  }
+
+  .contenu .titre-app {
+    font-size: 1.5rem;
+  }
+
+  .contenu .accroche {
+    font-size: 1.4rem;
+  }
+
+  .retour-menu {
+    display: inline-block;
+    margin: 0 1.2rem 1.2rem;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+  }
+}
+
+/* Ordinateur à écran peu haut (ex. 1280 x 720) : on réduit un peu l'ensemble pour tout voir */
+@media (min-width: 1001px) and (max-height: 880px) {
+  .scene {
+    zoom: 0.85;
+  }
+}
+
+/* ===== Appli « Projets » (onglets + vidéo) ===== */
+.projets-onglets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.projets-onglets button {
+  padding: 0.45rem 1rem;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: #fff;
+  border: 1.5px solid var(--accent);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.projets-onglets button[aria-pressed="true"] {
+  color: var(--accent-texte);
+  background: var(--accent);
+}
+
+.projets-onglets button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.projet {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+  margin-top: 1rem;
+}
+
+.projet-media {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--ecran);
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+}
+
+/* Capture d'écran fixe, vue en entier (sans rogner les bords) */
+.projet-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.projet-media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.projet-vide {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 1rem;
+  font-size: 0.9rem;
+  text-align: center;
+  color: #52606d;
+}
+
+.contenu .projet-texte h2 {
+  margin-top: 0;
+}
+
+.projet-texte p:first-of-type {
+  margin-top: 0.6rem;
+}
+
+.projet-etat {
+  display: inline-block;
+  margin-bottom: 0.6rem;
+  padding: 0.2rem 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #8a5a00;
+  background: #fff4d6;
+  border-radius: 999px;
+}
+
+@media (max-width: 1000px) {
+  .projet {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== Blocs qui se déplient (<details>) ===== */
+.depliant {
+  max-width: 60ch;
+  margin-top: 0.7rem;
+  background: #fff;
+  border: 1.5px solid var(--bordure);
+  border-radius: 12px;
+}
+
+.depliant[open] {
+  border-color: var(--accent);
+}
+
+.depliant summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 1rem;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+.depliant summary::-webkit-details-marker {
+  display: none;
+}
+
+.depliant summary::after {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  transform: rotate(45deg);
+  transition: transform 0.2s;
+}
+
+.depliant[open] summary::after {
+  transform: rotate(-135deg);
+}
+
+.depliant summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+
+.contenu .depliant p {
+  margin-top: 0;
+  padding: 0 1rem 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .depliant summary::after { transition: none; }
+}
+
+/* Appli « Stage » : informations sur deux colonnes (une seule colonne sur petit écran) */
+.colonnes,
+.depliants {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 2.4rem;
+  align-items: start;
+}
+
+.colonnes p,
+.colonnes ul {
+  max-width: none;
+}
+
+.depliants {
+  gap: 0.7rem;
+  margin-top: 0.6rem;
+}
+
+.depliants .depliant {
+  max-width: none;
+  margin-top: 0;
+}
+
+@media (max-width: 1000px) {
+  .colonnes,
+  .depliants {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== Barre « Consulter / Télécharger le CV » en bas de la fenêtre ===== */
+.barre-cv {
+  position: sticky;
+  bottom: -2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.5rem;
+  margin: 1.5rem -2.4rem -2rem;
+  padding: 0.9rem 2.4rem;
+  background: #fff;
+  border-top: 1px solid var(--bordure);
+}
+
+.contenu .barre-cv p {
+  margin: 0;
+}
+
+.barre-cv .bouton-lien {
+  margin-top: 0;
+}
+
+/* Boutons du CV en haut, bouton GitHub (plus discret) juste en dessous */
+.barre-cv-droite {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.6rem;
+}
+
+.bouton-lien.petit {
+  padding: 0.4rem 1rem;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 1000px) {
+  /* Sur mobile, la barre suit simplement le texte (le dock du téléphone occupe déjà le bas de l'écran) */
+  .barre-cv {
+    position: static;
+    margin: 1.5rem 0 0;
+    padding: 1rem 0 0;
+  }
+
+  .barre-cv-droite {
+    align-items: flex-start;
+  }
+}
+
+/* ===== Maquettes d'exemple (Devis, puis Compta, Rendez-vous, Clients) ===== */
+.maquette {
+  margin-top: 1.2rem;
+  max-width: 26rem;
+  padding: 1rem 1.2rem;
+  background: #fff;
+  border: 1.5px solid var(--bordure);
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(31, 41, 51, 0.08);
+}
+
+.maquette-entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 1.05rem;
+}
+
+.maquette-badge {
+  padding: 0.15rem 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--ecran);
+  border-radius: 999px;
+}
+
+.maquette-client {
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
+
+.maquette-lignes {
+  margin-top: 0.8rem;
+  border-top: 1px solid var(--bordure);
+}
+
+.maquette-ligne {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--bordure);
+  cursor: pointer;
+}
+
+.maquette-ligne input {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--accent);
+}
+
+.maquette-prix {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.maquette-total {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.8rem;
+  font-size: 1.15rem;
+}
+
+.maquette-total strong {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.maquette-aide {
+  margin-top: 0.7rem;
+  font-size: 0.8rem;
+  font-style: italic;
+  opacity: 0.7;
+}
+
+/* ===== Compta, Rendez-vous, Clients ===== */
+.maquette-etiquette {
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+.maquette-chiffres {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+  margin-top: 0.8rem;
+}
+
+.maquette-chiffres > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.maquette-valeur {
+  font-size: 1.05rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.maquette-valeur.fort {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.maquette-barres {
+  display: flex;
+  gap: 0.8rem;
+  height: 7rem;
+  margin-top: 1rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--bordure);
+}
+
+.maquette-groupe {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.maquette-paire {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+}
+
+.barre {
+  width: 40%;
+  border-radius: 4px 4px 0 0;
+}
+
+.barre-recette { background: var(--accent); }
+.barre-depense { background: #aab4c0; }
+
+.maquette-rdv,
+.maquette-client-ligne {
+  cursor: default;
+}
+
+.maquette-jour {
+  min-width: 2.6rem;
+  padding: 0.2rem 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--accent);
+  background: var(--ecran);
+  border-radius: 8px;
+}
+
+.maquette-heure {
+  min-width: 3.6rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.maquette-rdv-texte {
+  display: flex;
+  flex-direction: column;
+}
+
+.maquette-avatar {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-texte);
+  background: var(--accent);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.maquette-relance {
+  margin-left: auto;
+  padding: 0.15rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #9c4221;
+  background: #feebc8;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* ===== Onglets colorés de l'appli « Idées » ===== */
+.idees-onglets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1.2rem;
+}
+
+.idees-onglets button {
+  padding: 0.55rem 1.1rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--teinte);
+  background: #fff;
+  border: 2px solid var(--teinte);
+  border-radius: 12px 12px 0 0;
+  cursor: pointer;
+}
+
+.idees-onglets button[aria-pressed="true"] {
+  color: #fff;
+  background: var(--teinte);
+}
+
+.idees-onglets button:focus-visible {
+  outline: 3px solid var(--teinte);
+  outline-offset: 3px;
+}
+
+.idees-zone {
+  border-top: 3px solid var(--accent);
+}
+
+/* ===== 5 vrais onglets dans la barre du navigateur dessiné ===== */
+.onglets-idees {
+  display: none;
+}
+
+.fenetre-onglets.mode-idees .onglet {
+  display: none;
+}
+
+.fenetre-onglets.mode-idees .onglets-idees {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.onglet-idee {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 170px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.7rem;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #2b3440;
+  background: #e6ebf2;
+  background: color-mix(in srgb, var(--teinte) 16%, #d5dde8);
+  border: none;
+  border-top: 3px solid var(--teinte);
+  border-radius: 10px 10px 0 0;
+  cursor: pointer;
+}
+
+.onglet-idee:hover {
+  background: #eef2f7;
+}
+
+.onglet-idee[aria-pressed="true"] {
+  background: #f6f8fb;
+}
+
+.onglet-idee:focus-visible {
+  outline: 3px solid var(--teinte);
+  outline-offset: -3px;
+}
+
+.onglet-idee .puce {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  background: var(--teinte);
+  border-radius: 50%;
+}
+
+.onglet-idee-nom {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Invitation au clic : les onglets d'exemples s'éclairent l'un après l'autre (arrêt dès qu'un exemple est ouvert) */
+.onglet-idee.invite,
+.idees-onglets button.invite {
+  animation: onglet-appel 5s ease-in-out infinite;
+  animation-delay: calc(var(--ordre, 0) * 0.35s);
+}
+
+.onglet-idee.invite .puce {
+  animation: puce-appel 5s ease-in-out infinite;
+  animation-delay: calc(var(--ordre, 0) * 0.35s);
+}
+
+@keyframes onglet-appel {
+  0%,
+  35%,
+  100% {
+    box-shadow: inset 0 0 0 0 transparent, 0 0 0 0 transparent;
+  }
+  15% {
+    box-shadow: inset 0 0 0 2px var(--teinte), 0 0 12px 2px var(--teinte);
+  }
+}
+
+@keyframes puce-appel {
+  0%,
+  35%,
+  100% {
+    transform: scale(1);
+  }
+  15% {
+    transform: scale(1.8);
+  }
+}
+
+/* Animations limitées par le visiteur : pas de mouvement, mais un liseré fixe qui signale quand même les onglets */
+@media (prefers-reduced-motion: reduce) {
+  .onglet-idee.invite,
+  .idees-onglets button.invite,
+  .onglet-idee.invite .puce {
+    animation: none;
+  }
+
+  .onglet-idee.invite,
+  .idees-onglets button.invite {
+    box-shadow: inset 0 0 0 2px var(--teinte);
+  }
+}
+
+/* Rangée d'onglets dans la page : seulement quand la barre dessinée n'existe pas (petit écran) */
+.idees-onglets {
+  display: none;
+}
+
+@media (max-width: 1000px) {
+  .idees-onglets {
+    display: flex;
+  }
+}
+
+/* La règle générale « .fenetre svg » (icônes de 18 px) s'appliquerait à la carte : on la contre ici */
+.fenetre .carte {
+  flex: none;
+  width: 100%;
+  height: auto;
+}
+
+/* ===== Carte à gauche, phrase à droite sur grand écran ===== */
+.maps-colonnes {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.maps-colonnes .carte-bloc {
+  flex: 1 1 58%;
+  max-width: 460px;
+  margin-top: 0;
+}
+
+.maps-colonnes p {
+  flex: 1 1 38%;
+  margin-top: 0;
+}
+
+@media (max-width: 1000px) {
+  .maps-colonnes {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .maps-colonnes .carte-bloc {
+    max-width: 620px;
+    margin-top: 0.4rem;
+  }
+
+  .maps-colonnes p {
+    margin-top: 1rem;
+  }
+}
+
+/* ===== Une couleur par appli du téléphone + page Stop Spam ===== */
+.appli[data-appli="parcours"] .icone { background: linear-gradient(135deg, #ed64a6, #b83280); }
+.appli[data-appli="stage"] .icone { background: linear-gradient(135deg, #f6ad55, #c05621); }
+.appli[data-appli="projets"] .icone { background: linear-gradient(135deg, #9f7aea, #6b46c1); }
+.appli[data-appli="votre-appli"] .icone { background: linear-gradient(135deg, #f6c945, #b7791f); }
+.appli[data-appli="maps"] .icone { background: linear-gradient(135deg, #68d391, #2f855a); }
+.appli[href*="linkedin"] .icone { background: linear-gradient(135deg, #3b8fe0, #0a66c2); }
+.appli[data-appli="spam"] .icone { background: linear-gradient(135deg, #fc8181, #c53030); }
+.appli[data-appli="faq"] .icone { background: linear-gradient(135deg, #4fd1c5, #2c7a7b); }
+
+/* ===== Appli « FAQ » : une liste de questions, une seule réponse ouverte à la fois ===== */
+.faq-item {
+  margin-top: 0.7rem;
+  background: #fff;
+  border: 1.5px solid var(--bordure);
+  border-radius: 12px;
+}
+
+.faq-item[open] {
+  border-color: var(--accent);
+}
+
+.faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  flex: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.faq-item[open] summary::after {
+  content: "×";
+}
+
+.faq-item summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+
+.contenu .faq-item p {
+  margin: 0;
+  padding: 0 1.2rem 1rem;
+}
+
+.contenu .faq-item .faq-court {
+  font-weight: 600;
+  padding-bottom: 0.4rem;
+}
+
+/* Stop Spam : compteur en carte rouge clair, appels bloqués en lignes, clin d'œil en vert */
+.contenu .compteur {
+  display: inline-block;
+  padding: 0.5rem 1.4rem;
+  color: #c53030;
+  background: #fff5f5;
+  border: 2px solid #feb2b2;
+  border-radius: 16px;
+}
+
+.contenu .liste-spam {
+  list-style: none;
+  max-width: 28rem;
+  padding-left: 0;
+}
+
+.contenu .liste-spam li {
+  padding: 0.5rem 0.9rem;
+  background: #fff5f5;
+  border-left: 4px solid #e53e3e;
+  border-radius: 10px;
+}
+
+.contenu .liste-spam li::before {
+  content: "\2715\00a0\00a0";
+  font-weight: 700;
+  color: #e53e3e;
+}
+
+.contenu .clin-spam {
+  display: inline-block;
+  padding: 0.5rem 0.9rem;
+  font-style: normal;
+  opacity: 1;
+  color: #276749;
+  background: #f0fff4;
+  border-left: 4px solid #38a169;
+  border-radius: 10px;
+}
+
+/* ===== Projet de diplôme / projet personnel ===== */
+.projet-origine {
+  display: inline-block;
+  margin: 0 0.4rem 0.6rem 0;
+  padding: 0.2rem 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #553c9a;
+  background: #e9d8fd;
+  border-radius: 999px;
+}
+
+.projet-origine.perso {
+  color: #276749;
+  background: #c6f6d5;
+}
+
+.contenu .projet-note {
+  padding-left: 0.8rem;
+  font-size: 0.92rem;
+  border-left: 3px solid #38a169;
+}
+
+/* ===== Bouton du questionnaire à droite du texte ===== */
+.questionnaire {
+  align-items: center;
+}
+
+.questionnaire-bouton {
+  display: flex;
+  justify-content: center;
+}
+
+.questionnaire-bouton .bouton-lien {
+  margin-top: 0;
+}
+
+@media (max-width: 1000px) {
+  .questionnaire-bouton {
+    justify-content: flex-start;
+  }
+
+  .questionnaire-bouton .bouton-lien {
+    margin-top: 1.2rem;
+  }
+}
+
+/* ===== Couleurs de base : bleu très foncé, bleu-vert, vert clair (couleurs du CV interactif), utilisées par l'écran du téléphone et les accents =====
+   Les trois couleurs se règlent ici. */
+:root {
+  --degrade-debut: #0a1a33;
+  --degrade-milieu: #12515f;
+  --degrade-fin: #7fd6a5;
+}
+
+/* Fond de la page (ordinateur) : bleu très sombre qui mène au noir, pour faire ressortir le relief des appareils */
+body {
+  background: #060d1c linear-gradient(135deg, #0d2140 0%, #07122a 50%, #000 100%) no-repeat;
+}
+
+/* Contour des appareils en néomorphisme : lumière douce en haut à gauche, ombre en bas à droite,
+   et un fin biseau clair à l'intérieur du cadre. Version ordinateur seulement : sur petit écran,
+   les appareils ne sont pas dessinés et ce relief ferait un bloc derrière les applis. */
+@media (min-width: 1001px) {
+  .telephone,
+  .portable-couvercle {
+    box-shadow:
+      -14px -14px 30px rgba(255, 255, 255, 0.16),
+      18px 20px 38px rgba(0, 0, 0, 0.5),
+      inset 2px 2px 3px rgba(255, 255, 255, 0.18),
+      inset -2px -2px 4px rgba(0, 0, 0, 0.45);
+  }
+
+  .portable-base {
+    box-shadow:
+      -10px -6px 22px rgba(255, 255, 255, 0.12),
+      12px 16px 28px rgba(0, 0, 0, 0.45);
+  }
+}
+
+/* Petit écran : plus d'appareils dessinés. Fond bleu nuit presque uni, avec une touche de vert tout en bas */
+@media (max-width: 1000px) {
+  body {
+    background: #0c2a44 linear-gradient(180deg, var(--degrade-debut) 0%, #0c2a44 65%, #14604f 100%) no-repeat;
+  }
+
+  /* Le texte d'en-tête est posé directement sur le fond : il passe en clair */
+  .entete-mobile {
+    color: #fff;
+  }
+
+  .entete-salut strong {
+    color: var(--degrade-fin);
+  }
+
+  /* Cartes d'applis : plus de fond blanc, des cartes sombres et translucides, noms en clair */
+  .appli {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+
+  .appli.active {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.65);
+  }
+
+  .appli:focus-visible {
+    outline-color: #fff;
+  }
+
+  /* Dock fixé en bas : même fond sombre, pour ne plus faire une barre blanche */
+  .widget-contact {
+    background: rgba(10, 26, 51, 0.88);
+    border-color: rgba(255, 255, 255, 0.2);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+}
+
+/* ===== Fond d'écran du téléphone (version ordinateur) : bleu nuit qui glisse vers le vert ===== */
+@media (min-width: 1001px) {
+  .ecran {
+    background:
+      radial-gradient(circle at 10% 90%, rgba(10, 26, 51, 0.85), transparent 55%),
+      linear-gradient(170deg, var(--degrade-debut) 0%, var(--degrade-milieu) 55%, #3aa17f 100%);
+  }
+
+  /* Textes clairs sur le fond d'écran */
+  .ecran .barre-etat {
+    color: #fff;
+  }
+
+  .ecran .appli {
+    color: #fff;
+  }
+
+  .ecran .appli .nom {
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+  }
+
+  /* Dock façon verre dépoli */
+  .widget-contact {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.3);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+}
+
+/* ===== Titre de la page (version ordinateur) ===== */
+@media (min-width: 1001px) {
+  .scene {
+    grid-template-rows: auto 1fr auto;
+  }
+}
+
+.titre-page {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+  color: #fff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.titre-page strong {
+  color: var(--degrade-fin);
+}
+
+/* Petit écran : le message d'accueil de l'en-tête joue ce rôle */
+@media (max-width: 1000px) {
+  .titre-page {
+    display: none;
+  }
+}
+
+/* ===== Pied de page discret ===== */
+.pied-page {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.pied-page a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.pied-page a:hover,
+.pied-page a:focus-visible {
+  color: #fff;
+}
+
+/* ===== Page « Mentions légales » ===== */
+.page-legale {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+}
+
+.page-legale .retour {
+  display: inline-block;
+  margin-bottom: 1.2rem;
+  color: #fff;
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+.page-legale .carte-legale {
+  padding: 1.5rem 1.6rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  line-height: 1.55;
+}
+
+.page-legale h1 {
+  margin: 0 0 0.3rem;
+  font-size: 1.6rem;
+}
+
+.page-legale h2 {
+  margin: 1.4rem 0 0.4rem;
+  font-size: 1.05rem;
+  color: var(--degrade-milieu);
+}
+
+.page-legale p {
+  margin: 0.3rem 0;
+}
+
+.page-legale .maj {
+  font-size: 0.85rem;
+  color: #52606d;
+}
+
+/* ===== Conversation Messages : thème sombre, assorti au fond d'écran du téléphone ===== */
+.conversation {
+  color: #fff;
+  background: linear-gradient(170deg, var(--degrade-debut) 0%, #0c2a44 60%, #0f3d3a 100%);
+}
+
+.conversation .conv-entete {
+  border-bottom-color: rgba(255, 255, 255, 0.14);
+}
+
+.conversation .conv-retour {
+  color: var(--degrade-fin);
+}
+
+.conversation .bulle.anthony {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.conversation .bulle.visiteur {
+  color: #fff;
+  background: #1f7a5c;
+}
+
+.conversation .bulle.ecrit span {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.conversation .choix {
+  border-top-color: rgba(255, 255, 255, 0.14);
+}
+
+.conversation .choix button {
+  color: #d7f5e6;
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(127, 214, 165, 0.55);
+}
+
+.conversation .choix button:hover,
+.conversation .choix button:focus-visible {
+  color: var(--degrade-debut);
+  background: var(--degrade-fin);
+}
+
+/* Chevron de fin de conversation : halo vert, assorti au thème sombre */
+.conversation .conv-retour.fini {
+  animation: pulse-vert 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse-vert {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(127, 214, 165, 0.5); }
+  50% { box-shadow: 0 0 0 8px rgba(127, 214, 165, 0); }
+}
+
+/* Conversation : le fil défile toujours, mais sans barre de défilement visible (comme sur un vrai téléphone) */
+.conversation .fil {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.conversation .fil::-webkit-scrollbar {
+  display: none;
+}
